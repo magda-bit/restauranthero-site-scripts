@@ -110,7 +110,7 @@
       try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { continue; }
       if (!/restauranthero\.de$/.test(u.hostname)) continue;
       if (L[u.pathname]) { a.setAttribute("href", L[u.pathname] + u.hash); }
-      else if (/^\/blog\/(?!en-)[^\/]+$/.test(u.pathname) && !a.getAttribute("data-rh-en")) { a.setAttribute("data-rh-en", "1"); (function (el, p, h) { fetch("/blog/en-" + p.slice(6), { method: "HEAD" }).then(function (r) { if (r.ok) el.setAttribute("href", "/blog/en-" + p.slice(6) + h); }); })(a, u.pathname, u.hash); }
+      else if (/^\/blog\/(?!en-)[^\/]+$/.test(u.pathname) && !a.getAttribute("data-rh-en")) { a.setAttribute("data-rh-en", "1"); (function (el, p, h) { var _m = (window.__RHSL || {})[p.slice(6)]; if (_m) { el.setAttribute("href", "/blog/en-" + _m + h); return; } fetch("/blog/en-" + p.slice(6), { method: "HEAD" }).then(function (r) { if (r.ok) el.setAttribute("href", "/blog/en-" + p.slice(6) + h); }); })(a, u.pathname, u.hash); }
       else if (u.pathname === "/blog" && !u.search) { a.setAttribute("href", "/en/blog"); }
     }
     var sw = document.querySelectorAll(".rh-langsw a");
@@ -121,7 +121,9 @@
     }
   }
   var deUrl = "/blog";
-  try {
+  var _rs = window.__RHSL || {}, _pp = path.replace(/\/$/, "");
+  for (var _d in _rs) { if ("/blog/en-" + _rs[_d] === _pp) { deUrl = "/blog/" + _d; } }
+  if (deUrl === "/blog") try {
     fetch("/blog/" + path.slice(9), { method: "HEAD" }).then(function (r) { if (r.ok) { deUrl = "/blog/" + path.slice(9); tr(); } });
   } catch (e) {}
   document.addEventListener("DOMContentLoaded", tr);
