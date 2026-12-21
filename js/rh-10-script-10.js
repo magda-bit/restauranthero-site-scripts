@@ -18,7 +18,7 @@ bb:['business-basics-kurs','Business Basics','Umsatz, Kosten und Liquidität ver
 pg:['profitgamechangerkurs','Profit Gamechanger','Kalkulation, Wareneinsatz und Preise für mehr Gewinn.','Costing, food cost and pricing for more profit.',TH+'7c70f27-abaa-8730-8422-fd15d0d5717_ce9403ab-f9c1-4977-b981-befe82b00e0d.png'],
 se:['service-excellence-gastronomie-kurs','Service Excellence','Gastfreundschaft und Service auf Spitzenniveau.','Hospitality and service at the highest level.',TH+'d68a6f2-7bd0-7587-eb4-d8da0bdf766_a1178352-fc93-405f-bf85-319b1770ca3e.jpeg'],
 mc:['masterclass','Masterclass Gastronomie Management','Führung, Zahlen, Service und Küche in einem Programm.','Leadership, numbers, service and kitchen in one programme.',MCI],
-rg:['restaurant-gruenden-kurs','Restaurant gründen mit Plan','Von der Idee bis zur Eröffnung, Schritt für Schritt in zwölf Wochen.','From idea to opening, step by step in twelve weeks.',SI+'e5ce3-51db-6805-ec25-47b38f27230c_ChatGPT_Image_22._Apr._2026_12_12_58.png'],
+rg:['restaurant-gruenden-kurs','Restaurant-Gründung mit Plan','Von der Idee bis zur Eröffnung, Schritt für Schritt in zwölf Wochen.','From idea to opening, step by step in twelve weeks.',SI+'e5ce3-51db-6805-ec25-47b38f27230c_ChatGPT_Image_22._Apr._2026_12_12_58.png'],
 tm:['mitarbeiterschulung-gastronomie','Schulung für dein ganzes Team','Die Restaurant Hero Kurse für dein ganzes Team, vom Service bis zur Küche.','Restaurant Hero courses for your whole team, from service to kitchen.',TH+'c74d6e6-b414-1848-fc6a-1863ef5fca6_888be706-a743-467c-8d3b-38f6520e9fd0.png']
 };
 function kurl(kk){var s=K[kk][0];if(!EN)return '/'+s;if(kk==='tm')return '/en-staff-training';return '/en/'+s}

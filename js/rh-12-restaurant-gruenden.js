@@ -1,4 +1,4 @@
-/* rh-12: Kurs "Restaurant gründen mit Plan" auf der ganzen Website einbinden.
+/* rh-12: Kurs "Restaurant-Gründung mit Plan" auf der ganzen Website einbinden.
    1) Kurskachel in jedem Kurs-Kachelbereich (Blog, Wissensseiten, Übersichten)
    2) Textlink im Artikel auf allen Gründungsthemen */
 (function () {
@@ -12,25 +12,25 @@
 
     /* Gründungsthemen: Textlink im Artikel */
     var GRU = {
-      '/gastronomie-gruendung': 'Restaurant gründen mit Plan',
-      '/restaurant-eroeffnen': 'Restaurant gründen',
-      '/businessplan-gastronomie': 'Restaurant gründen mit Plan',
-      '/standortanalyse-gastronomie': 'Restaurant gründen',
-      '/wissen/pop-up-restaurant': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-eroeffnen-schritt-fuer-schritt-praxisanleitung': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-eroeffnen-kosten': 'Restaurant gründen',
-      '/blog/restaurant-eroffnen-die-wichtigsten-tipps-fur-deinen-erfolgreichen-start': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-gruenden-voraussetzungen': 'Restaurant gründen',
-      '/blog/gastronomie-gruenden-fehler': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-konzept-entwickeln-die-grundlage-fur-eine-erfolgreiche-gastronomiegrundung': 'Restaurant gründen mit Plan',
-      '/blog/businessplan-gastronomie-die-wichtigsten-bausteine-einfach-erklart': 'Restaurant gründen',
-      '/blog/lohnt-sich-ein-restaurant': 'Restaurant gründen',
-      '/blog/liquiditatsplanung-im-restaurant-so-behaltst-du-dein-geld-im-blick': 'Restaurant gründen mit Plan',
-      '/blog/pop-up-restaurant-eroeffnen': 'Restaurant gründen',
-      '/blog/food-startup-grunden-was-christin-siegemund-im-foodlab-uber-erfolgreiche-grundungen-gelernt-hat': 'Restaurant gründen mit Plan',
-      '/blog/gazzo-pizza-gruendung-mikael-andersen': 'Restaurant gründen',
-      '/blog/quereinstieg-hotel-gruendung-florian-zibert': 'Restaurant gründen mit Plan',
-      '/blog/restaurantkonzept-unternehmertum-cookie-gindullis': 'Restaurant gründen'
+      '/gastronomie-gruendung': 'Restaurant-Gründung mit Plan',
+      '/restaurant-eroeffnen': 'Restaurant-Gründung mit Plan',
+      '/businessplan-gastronomie': 'Restaurant-Gründung mit Plan',
+      '/standortanalyse-gastronomie': 'Restaurant-Gründung mit Plan',
+      '/wissen/pop-up-restaurant': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurant-eroeffnen-schritt-fuer-schritt-praxisanleitung': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurant-eroeffnen-kosten': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurant-eroffnen-die-wichtigsten-tipps-fur-deinen-erfolgreichen-start': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurant-gruenden-voraussetzungen': 'Restaurant-Gründung mit Plan',
+      '/blog/gastronomie-gruenden-fehler': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurant-konzept-entwickeln-die-grundlage-fur-eine-erfolgreiche-gastronomiegrundung': 'Restaurant-Gründung mit Plan',
+      '/blog/businessplan-gastronomie-die-wichtigsten-bausteine-einfach-erklart': 'Restaurant-Gründung mit Plan',
+      '/blog/lohnt-sich-ein-restaurant': 'Restaurant-Gründung mit Plan',
+      '/blog/liquiditatsplanung-im-restaurant-so-behaltst-du-dein-geld-im-blick': 'Restaurant-Gründung mit Plan',
+      '/blog/pop-up-restaurant-eroeffnen': 'Restaurant-Gründung mit Plan',
+      '/blog/food-startup-grunden-was-christin-siegemund-im-foodlab-uber-erfolgreiche-grundungen-gelernt-hat': 'Restaurant-Gründung mit Plan',
+      '/blog/gazzo-pizza-gruendung-mikael-andersen': 'Restaurant-Gründung mit Plan',
+      '/blog/quereinstieg-hotel-gruendung-florian-zibert': 'Restaurant-Gründung mit Plan',
+      '/blog/restaurantkonzept-unternehmertum-cookie-gindullis': 'Restaurant-Gründung mit Plan'
     };
     var isGru = Object.prototype.hasOwnProperty.call(GRU, P);
 
@@ -72,13 +72,13 @@
           var sib = src.querySelector('img.card__image');
           var r = sib && sib.naturalWidth ? sib.naturalWidth / sib.naturalHeight : 0;
           if (!r && sib) { var bb = sib.getBoundingClientRect(); r = bb.height ? bb.width / bb.height : 0; }
-          img.src = IMG; img.removeAttribute('srcset'); img.alt = 'Kurs Restaurant gründen mit Plan';
+          img.src = IMG; img.removeAttribute('srcset'); img.alt = 'Kurs Restaurant-Gründung mit Plan';
           img.style.width = '100%'; img.style.objectFit = 'cover'; img.style.aspectRatio = String(r || 1.6);
           img.style.objectPosition = '100% 50%'; img.style.transform = 'scaleX(-1)';
           try { if (CSS.supports('object-view-box', 'inset(0)')) { img.style.objectViewBox = 'inset(8% 0% 0% 22%)'; img.style.objectPosition = '50% 50%'; } } catch (e) {}
         }
         var tx = n.querySelector('.card__text');
-        if (tx) tx.innerHTML = '<h4><span style="color:#ecf0f1;"><strong>Restaurant gründen mit Plan</strong></span></h4>' +
+        if (tx) tx.innerHTML = '<h4><span style="color:#ecf0f1;"><strong>Restaurant-Gründung mit Plan</strong></span></h4>' +
           '<p>Online-Kurs</p><ul>' +
           '<li>Von der Idee bis zur Eröffnung in zwölf Wochen</li>' +
           '<li>Konzept, Businessplan, Speisekarte, Team und Service Schritt für Schritt</li>' +
