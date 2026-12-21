@@ -13,24 +13,24 @@
     /* Gründungsthemen: Textlink im Artikel */
     var GRU = {
       '/gastronomie-gruendung': 'Restaurant gründen mit Plan',
-      '/restaurant-eroeffnen': 'Online-Kurs Restaurant gründen',
-      '/businessplan-gastronomie': 'Kurs Restaurant gründen mit Plan',
-      '/standortanalyse-gastronomie': 'Online-Kurs Restaurant gründen',
+      '/restaurant-eroeffnen': 'Restaurant gründen',
+      '/businessplan-gastronomie': 'Restaurant gründen mit Plan',
+      '/standortanalyse-gastronomie': 'Restaurant gründen',
       '/wissen/pop-up-restaurant': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-eroeffnen-schritt-fuer-schritt-praxisanleitung': 'Online-Kurs Restaurant gründen mit Plan',
-      '/blog/restaurant-eroeffnen-kosten': 'Kurs Restaurant gründen',
+      '/blog/restaurant-eroeffnen-schritt-fuer-schritt-praxisanleitung': 'Restaurant gründen mit Plan',
+      '/blog/restaurant-eroeffnen-kosten': 'Restaurant gründen',
       '/blog/restaurant-eroffnen-die-wichtigsten-tipps-fur-deinen-erfolgreichen-start': 'Restaurant gründen mit Plan',
-      '/blog/restaurant-gruenden-voraussetzungen': 'Online-Kurs Restaurant gründen',
-      '/blog/gastronomie-gruenden-fehler': 'Kurs Restaurant gründen mit Plan',
+      '/blog/restaurant-gruenden-voraussetzungen': 'Restaurant gründen',
+      '/blog/gastronomie-gruenden-fehler': 'Restaurant gründen mit Plan',
       '/blog/restaurant-konzept-entwickeln-die-grundlage-fur-eine-erfolgreiche-gastronomiegrundung': 'Restaurant gründen mit Plan',
-      '/blog/businessplan-gastronomie-die-wichtigsten-bausteine-einfach-erklart': 'Online-Kurs Restaurant gründen',
-      '/blog/lohnt-sich-ein-restaurant': 'Kurs Restaurant gründen',
+      '/blog/businessplan-gastronomie-die-wichtigsten-bausteine-einfach-erklart': 'Restaurant gründen',
+      '/blog/lohnt-sich-ein-restaurant': 'Restaurant gründen',
       '/blog/liquiditatsplanung-im-restaurant-so-behaltst-du-dein-geld-im-blick': 'Restaurant gründen mit Plan',
-      '/blog/pop-up-restaurant-eroeffnen': 'Online-Kurs Restaurant gründen',
+      '/blog/pop-up-restaurant-eroeffnen': 'Restaurant gründen',
       '/blog/food-startup-grunden-was-christin-siegemund-im-foodlab-uber-erfolgreiche-grundungen-gelernt-hat': 'Restaurant gründen mit Plan',
-      '/blog/gazzo-pizza-gruendung-mikael-andersen': 'Kurs Restaurant gründen',
+      '/blog/gazzo-pizza-gruendung-mikael-andersen': 'Restaurant gründen',
       '/blog/quereinstieg-hotel-gruendung-florian-zibert': 'Restaurant gründen mit Plan',
-      '/blog/restaurantkonzept-unternehmertum-cookie-gindullis': 'Online-Kurs Restaurant gründen'
+      '/blog/restaurantkonzept-unternehmertum-cookie-gindullis': 'Restaurant gründen'
     };
     var isGru = Object.prototype.hasOwnProperty.call(GRU, P);
 
@@ -78,7 +78,7 @@
         var ft = n.querySelector('.card__footer');
         if (ft) ft.textContent = '599 €';
         var btn = n.querySelector('.card__button');
-        if (btn) btn.innerHTML = 'Mehr erfahren   <i class="fa fa-arrow-right" aria-hidden="true"></i>';
+        if (btn) btn.innerHTML = 'Jetzt starten   <i class="fa fa-arrow-right" aria-hidden="true"></i>';
         var first = g.querySelector('.block-type--card');
         if (isGru && first) g.insertBefore(n, first); else g.appendChild(n);
       });
@@ -97,7 +97,7 @@
       css();
       var d = document.createElement('div');
       d.className = 'rh12-tip';
-      d.innerHTML = '<b>Gründung mit Plan</b>Du willst nicht nur lesen, sondern Schritt für Schritt gründen? Im <a href="' + URL + '?utm_source=site&utm_medium=textlink&utm_campaign=rg">' + GRU[P] + '</a> gehst du in zwölf Wochen von der Idee bis zur Eröffnung, mit Aufgaben für deinen Gründungsordner.';
+      d.innerHTML = '<b>Gründung mit Plan</b>Du willst nicht nur lesen, sondern Schritt für Schritt gründen? Mit dem Online-Kurs <a href="' + URL + '?utm_source=site&utm_medium=textlink&utm_campaign=rg">' + GRU[P] + '</a> gehst du in zwölf Wochen von der Idee bis zur Eröffnung, mit Aufgaben für deinen Gründungsordner.';
       at.parentNode.insertBefore(d, at.nextSibling);
     }
 
