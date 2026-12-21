@@ -7,7 +7,7 @@
     if (/^\/(en\/|en-|en$|blog\/en-)/.test(P)) return;
     if (/^\/(offers|checkout|library|login|resource_redirect|restaurant-gruenden-kurs)/.test(P)) return;
     var URL = '/restaurant-gruenden-kurs';
-    var IMG = 'https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148578018/images/72822a-24a1-a44-3c54-e5fa74d7313_4a14809301935d4f83473c6460c3d47b5c09f110.jpg';
+    var IMG = 'https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/sites/2148578018/images/e5ce3-51db-6805-ec25-47b38f27230c_ChatGPT_Image_22._Apr._2026_12_12_58.png';
     var COURSE = /\/(masterclass|business-basics-kurs|winning-teams-leadership|selbstmanagement-kurs|marketing-mitarbeiterfuehrung-kurs|kitchen-kickstarter-kurs|profitgamechangerkurs|menu-gamechanger-programm|onlinekurs-franchising-in-der-gastronomie|service-excellence-gastronomie-kurs)\/?(\?|#|$)/;
 
     /* Gründungsthemen: Textlink im Artikel */
