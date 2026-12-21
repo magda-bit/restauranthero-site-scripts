@@ -75,6 +75,7 @@
           img.src = IMG; img.removeAttribute('srcset'); img.alt = 'Kurs Restaurant gründen mit Plan';
           img.style.width = '100%'; img.style.objectFit = 'cover'; img.style.aspectRatio = String(r || 1.6);
           img.style.objectPosition = '100% 50%'; img.style.transform = 'scaleX(-1)';
+          try { if (CSS.supports('object-view-box', 'inset(0)')) { img.style.objectViewBox = 'inset(8% 0% 0% 22%)'; img.style.objectPosition = '50% 50%'; } } catch (e) {}
         }
         var tx = n.querySelector('.card__text');
         if (tx) tx.innerHTML = '<h4><span style="color:#ecf0f1;"><strong>Restaurant gründen mit Plan</strong></span></h4>' +
