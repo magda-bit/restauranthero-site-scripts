@@ -68,7 +68,13 @@
         if (st) st.textContent = st.textContent.split('#' + src.id).join('#block-rh12-gruenden');
         [].forEach.call(n.querySelectorAll('a[href]'), function (a) { a.setAttribute('href', URL); a.removeAttribute('target'); });
         var img = n.querySelector('img.card__image');
-        if (img) { img.src = IMG; img.removeAttribute('srcset'); img.alt = 'Kurs Restaurant gründen mit Plan'; }
+        if (img) {
+          var sib = src.querySelector('img.card__image');
+          var r = sib && sib.naturalWidth ? sib.naturalWidth / sib.naturalHeight : 0;
+          if (!r && sib) { var bb = sib.getBoundingClientRect(); r = bb.height ? bb.width / bb.height : 0; }
+          img.src = IMG; img.removeAttribute('srcset'); img.alt = 'Kurs Restaurant gründen mit Plan';
+          img.style.width = '100%'; img.style.objectFit = 'cover'; img.style.aspectRatio = String(r || 1.6);
+        }
         var tx = n.querySelector('.card__text');
         if (tx) tx.innerHTML = '<h4><span style="color:#ecf0f1;"><strong>Restaurant gründen mit Plan</strong></span></h4>' +
           '<p>Online-Kurs</p><ul>' +
