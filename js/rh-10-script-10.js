@@ -21,6 +21,7 @@ mc:['masterclass','Masterclass Gastronomie Management','Führung, Zahlen, Servic
 rg:['restaurant-gruenden-kurs','Restaurant-Gründung mit Plan','Von der Idee bis zur Eröffnung, Schritt für Schritt in zwölf Wochen.','From idea to opening, step by step in twelve weeks.',SI+'e5ce3-51db-6805-ec25-47b38f27230c_ChatGPT_Image_22._Apr._2026_12_12_58.png'],
 tm:['mitarbeiterschulung-gastronomie','Schulung für dein ganzes Team','Die Restaurant Hero Kurse für dein ganzes Team, vom Service bis zur Küche.','Restaurant Hero courses for your whole team, from service to kitchen.',TH+'c74d6e6-b414-1848-fc6a-1863ef5fca6_888be706-a743-467c-8d3b-38f6520e9fd0.png']
 };
+var OP={wt:'50% 12%',sm:'50% 25%',pg:'50% 30%'};
 function kurl(kk){var s=K[kk][0];if(!EN)return '/'+s;if(kk==='tm')return '/en-staff-training';return '/en/'+s}
 function kname(kk){return EN&&kk==='mc'?'Masterclass Hospitality Management':(EN&&kk==='tm'?'Training for your whole team':(EN&&kk==='wt'?'Winning Teams and Leadership':(EN&&kk==='sm'?'Self-Management and Team Organisation':(EN&&kk==='mm'?'Marketing and People Leadership':K[kk][1]))))}
 var G=[
@@ -79,7 +80,7 @@ function vorlage(){bx.innerHTML=X()+prog(3)+'<p class="ey">Dein Start</p><h3>Hol
 function inl15(c){bx.innerHTML=X()+prog(3)+'<p class="ey">'+T.n15e+'</p><div class="big" style="color:#ff8a8c">15&nbsp;%</div><h3>'+T.n15h+'</h3><p style="font-size:15px;line-height:1.5;margin:0 0 12px;color:rgba(255,255,255,.82)">'+T.n15s+'</p>';wire();var f=document.createElement('div');bx.appendChild(f);form(f,T.n15b,n15url(c))}
 function s3(kk){if(kk==='vorlage')return vorlage();var c=(EN?'en-':'')+goal[0]+'-'+kk;if(kk==='n15')return inl15(c);var k=K[kk];
 var link=EN?'<button class="ml">'+T.ml+'</button>':'<button class="ml">Erst gratis starten: Hol dir '+goal[5]+'</button>';
-bx.innerHTML=X()+prog(3)+'<p class="ey">'+(kk==='tm'?T.e3t:T.e3)+'</p><div class="kc"><img src="'+k[4]+'" alt="'+kname(kk)+'"><div><b>'+kname(kk)+'</b><p>'+(EN?k[3]:k[2])+'</p></div></div><a class="btn kb" href="'+kurl(kk)+UT+goal[0]+'-'+kk+'">'+(kk==='tm'?T.bt:T.bk)+'</a>'+(kk!=='mc'?'<a class="mc2 kb" href="'+kurl('mc')+UT+goal[0]+'-'+kk+'-mc"><img src="'+MCI+'" alt=""><span>'+T.mc2+'</span></a>':'')+link;wire();
+bx.innerHTML=X()+prog(3)+'<p class="ey">'+(kk==='tm'?T.e3t:T.e3)+'</p><div class="kc"><img src="'+k[4]+'" style="object-position:'+(OP[kk]||'50% 40%')+'" alt="'+kname(kk)+'"><div><b>'+kname(kk)+'</b><p>'+(EN?k[3]:k[2])+'</p></div></div><a class="btn kb" href="'+kurl(kk)+UT+goal[0]+'-'+kk+'">'+(kk==='tm'?T.bt:T.bk)+'</a>'+(kk!=='mc'?'<a class="mc2 kb" href="'+kurl('mc')+UT+goal[0]+'-'+kk+'-mc"><img src="'+MCI+'" alt=""><span>'+T.mc2+'</span></a>':'')+link;wire();
 [].forEach.call(bx.querySelectorAll('.kb'),function(a){a.addEventListener('click',function(){conv=true;onClose=null})});
 bx.querySelector('.ml').onclick=function(){var f=document.createElement('div');f.className='fm';this.replaceWith(f);if(EN)form(f,T.n15b,n15url(c+'-n15'));else form(f,'Hol dir '+goal[5],goal[4]+UT+goal[0]+'-'+kk+'-vorlage');f.querySelector('.rn').focus()}}
 function quiz(){if(el)return;ss('rh_q_seen','1');mk();onClose=function(){if(!conv)setTimeout(n15,20000)};s1()}
