@@ -1,0 +1,43 @@
+(function(){
+/* RH Podcast-Kachel im Blog (23.12.2026): Blogartikel, die genau eine Podcast-Folge verlinken,
+   zeigen vor dem Fazit die Kachel dieser Folge wie auf der Podcast-Seite (Cover, Titel, Text, Dauer, Zum Podcast). */
+if(window.__rhPodKachel)return;window.__rhPodKachel=1;
+var m=location.pathname.match(/^\/blog\/([^\/]+)\/?$/);if(!m||/^en-/.test(m[1]))return;
+var LIST='/PodcastErfolgreichinderGastronomie';
+var css=''
++'.rhpk{display:grid;grid-template-columns:minmax(0,40%) 1fr;background:rgb(30,37,67)!important;border-radius:16px!important;overflow:hidden;margin:48px 0!important;box-shadow:0 10px 30px rgba(14,19,43,.18);text-decoration:none!important}'
++'.rhpk-img{display:block;line-height:0}.rhpk-img img{width:100%!important;height:100%!important;aspect-ratio:1/1;object-fit:cover;display:block;margin:0!important;border-radius:0!important;max-width:none!important}'
++'.rhpk-body{position:relative;padding:30px 30px 28px!important;display:flex;flex-direction:column;justify-content:center;gap:14px}'
++'html body .rhpk .rhpk-dur{position:absolute;top:22px;right:26px;margin:0!important;font:400 12px/1.3 "The Season Regular",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important}'
++'html body .rhpk .rhpk-t{margin:12px 0 0!important;font:700 24px/1.2 "FKGrotesk Bold",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;text-transform:none!important}'
++'html body .rhpk .rhpk-p{margin:0!important;font:400 16px/1.6 "The Season Regular",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}'
++'html body .rhpk a.rhpk-btn{align-self:flex-start;margin:6px 0 0!important;font:400 18px/1.2 "The Season Regular",Inter,Arial,sans-serif!important;color:#DD0004!important;text-decoration:none!important;border:0!important;background:none!important;padding:0!important}'
++'html body .rhpk a.rhpk-btn:hover{text-decoration:underline!important}'
++'@media(max-width:700px){.rhpk{grid-template-columns:1fr}.rhpk-body{padding:24px 22px!important}html body .rhpk .rhpk-dur{position:static}html body .rhpk .rhpk-t{margin:0!important;font-size:21px!important}}';
+function body(){return document.querySelector('.rhr-body')||document.querySelector('.blog-post-body')}
+function go(n){var b=body();if(!b){if(n<40)setTimeout(function(){go(n+1)},150);return}
+if(b.querySelector('.rhpk'))return;
+var ids={};[].slice.call(b.querySelectorAll('a[href*="/podcasts/restaurant-hero/episodes/"]')).forEach(function(a){var x=(a.getAttribute('href')||'').match(/episodes\/(\d+)/);if(x)ids[x[1]]=1});
+var keys=Object.keys(ids);if(keys.length!==1)return;var ep=keys[0];
+fetch(LIST,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
+var d=new DOMParser().parseFromString(h,'text/html');
+var link=[].slice.call(d.querySelectorAll('a[href*="/episodes/'+ep+'"]')).filter(function(a){return a.closest('.card')})[0];if(!link)return;
+var card=link.closest('.card');var img=card.querySelector('img');var t=card.querySelector('h3');var p=card.querySelector('.card__text p');
+var dur=[].slice.call(card.querySelectorAll('p')).filter(function(x){return /Min\./.test(x.textContent)})[0];
+if(!img||!t)return;
+var href='/podcasts/restaurant-hero/episodes/'+ep;
+if(!document.getElementById('rhpk-css')){var s=document.createElement('style');s.id='rhpk-css';s.textContent=css;document.head.appendChild(s)}
+var k=document.createElement('div');k.className='rhpk';
+var ia=document.createElement('a');ia.className='rhpk-img';ia.href=href;var im=document.createElement('img');im.src=img.getAttribute('src');im.alt=img.getAttribute('alt')||t.textContent.trim();im.loading='lazy';ia.appendChild(im);
+var bd=document.createElement('div');bd.className='rhpk-body';
+if(dur){var du=document.createElement('p');du.className='rhpk-dur';du.textContent=dur.textContent.trim();bd.appendChild(du)}
+var tt=document.createElement('p');tt.className='rhpk-t';tt.textContent=t.textContent.trim();bd.appendChild(tt);
+if(p&&p.textContent.trim()){var pp=document.createElement('p');pp.className='rhpk-p';pp.textContent=p.textContent.trim();bd.appendChild(pp)}
+var bt=document.createElement('a');bt.className='rhpk-btn';bt.href=href;bt.textContent='Zum Podcast \u2192';bd.appendChild(bt);
+k.appendChild(ia);k.appendChild(bd);
+var h2=[].slice.call(b.querySelectorAll('h2'));var anchor=h2.filter(function(x){return /^\s*Fazit/i.test(x.textContent)})[0]||h2.filter(function(x){return /Weiterf(ü|ue)hrendes Wissen|Diese Artikel k/i.test(x.textContent)})[0];
+if(anchor)anchor.parentNode.insertBefore(k,anchor);else b.appendChild(k);
+}).catch(function(){});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go(0)});else go(0);
+})();
