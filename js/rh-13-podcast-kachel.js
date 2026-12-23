@@ -5,15 +5,15 @@ if(window.__rhPodKachel)return;window.__rhPodKachel=1;
 var m=location.pathname.match(/^\/blog\/([^\/]+)\/?$/);if(!m||/^en-/.test(m[1]))return;
 var LIST='/PodcastErfolgreichinderGastronomie';
 var css=''
-+'.rhpk{display:grid;grid-template-columns:minmax(0,40%) 1fr;background:rgb(30,37,67)!important;border-radius:16px!important;overflow:hidden;margin:48px 0!important;box-shadow:0 10px 30px rgba(14,19,43,.18);text-decoration:none!important}'
-+'.rhpk-img{display:block;line-height:0}.rhpk-img img{width:100%!important;height:100%!important;aspect-ratio:1/1;object-fit:cover;display:block;margin:0!important;border-radius:0!important;max-width:none!important}'
-+'.rhpk-body{position:relative;padding:30px 30px 28px!important;display:flex;flex-direction:column;justify-content:center;gap:14px}'
++'.rhpk{display:grid;grid-template-columns:280px 1fr;align-items:stretch;min-height:280px;background:rgb(30,37,67)!important;border-radius:16px!important;overflow:hidden;margin:48px 0!important;box-shadow:0 10px 30px rgba(14,19,43,.18);text-decoration:none!important}'
++'.rhpk-img{display:block;line-height:0}.rhpk-img img{width:100%!important;height:100%!important;min-height:280px;object-fit:cover;object-position:left center;display:block;margin:0!important;border-radius:0!important;max-width:none!important}'
++'.rhpk-body{position:relative;padding:26px 28px 24px!important;display:flex;flex-direction:column;justify-content:center;gap:12px}'
 +'html body .rhpk .rhpk-dur{position:absolute;top:22px;right:26px;margin:0!important;font:400 12px/1.3 "The Season Regular",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important}'
-+'html body .rhpk .rhpk-t{margin:12px 0 0!important;font:700 24px/1.2 "FKGrotesk Bold",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;text-transform:none!important}'
-+'html body .rhpk .rhpk-p{margin:0!important;font:400 16px/1.6 "The Season Regular",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}'
++'html body .rhpk .rhpk-t{margin:12px 0 0!important;font:700 20px/1.25 "FKGrotesk Bold",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;text-transform:none!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
++'html body .rhpk .rhpk-p{margin:0!important;font:400 15px/1.55 "The Season Regular",Inter,Arial,sans-serif!important;color:#fff!important;letter-spacing:0!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
 +'html body .rhpk a.rhpk-btn{align-self:flex-start;margin:6px 0 0!important;font:400 18px/1.2 "The Season Regular",Inter,Arial,sans-serif!important;color:#DD0004!important;text-decoration:none!important;border:0!important;background:none!important;padding:0!important}'
 +'html body .rhpk a.rhpk-btn:hover{text-decoration:underline!important}'
-+'@media(max-width:700px){.rhpk{grid-template-columns:1fr}.rhpk-body{padding:24px 22px!important}html body .rhpk .rhpk-dur{position:static}html body .rhpk .rhpk-t{margin:0!important;font-size:21px!important}}';
++'@media(max-width:700px){.rhpk{grid-template-columns:1fr}.rhpk-img img{aspect-ratio:1/1;min-height:0;object-position:center}.rhpk-body{padding:24px 22px!important}html body .rhpk .rhpk-dur{position:static}html body .rhpk .rhpk-t{margin:0!important;font-size:21px!important}}';
 function body(){return document.querySelector('.rhr-body')||document.querySelector('.blog-post-body')}
 function go(n){var b=body();if(!b){if(n<40)setTimeout(function(){go(n+1)},150);return}
 if(b.querySelector('.rhpk'))return;
