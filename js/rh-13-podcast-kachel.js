@@ -14,9 +14,20 @@ var css=''
 +'html body .rhpk a.rhpk-btn{align-self:flex-start;margin:6px 0 0!important;font:400 18px/1.2 "The Season Regular",Inter,Arial,sans-serif!important;color:#DD0004!important;text-decoration:none!important;border:0!important;background:none!important;padding:0!important}'
 +'html body .rhpk a.rhpk-btn:hover{text-decoration:underline!important}'
 +'@media(max-width:700px){.rhpk{grid-template-columns:1fr}.rhpk-img img{aspect-ratio:1/1;min-height:0;object-position:center}.rhpk-body{padding:24px 22px!important}html body .rhpk .rhpk-dur{position:static}html body .rhpk .rhpk-t{margin:0!important;font-size:21px!important}}';
+function isBox(e){if(!e)return true;if(/^(P|UL|OL|BLOCKQUOTE)$/.test(e.tagName)&&!e.className)return false;return true}
+function place(b,k){
+var kids=[].slice.call(b.children);
+var h2=kids.filter(function(x){return x.tagName==='H2'});
+var skip=/^(In diesem Artikel|Das lernst du|Fazit|Weiterf(ü|ue)hrendes|Diese Artikel|H(ä|ae)ufige Fragen|FAQ)/i;
+var cand=h2.filter(function(h,i){return i>0&&!skip.test(h.textContent.trim())&&!isBox(h.previousElementSibling)});
+var fz=h2.filter(function(x){return /^\s*Fazit/i.test(x.textContent)})[0];
+if(fz)cand=cand.filter(function(h){return kids.indexOf(h)<kids.indexOf(fz)});
+var pick=null;if(cand.length){var target=kids.length*0.4,best=1e9;cand.forEach(function(h){var d=Math.abs(kids.indexOf(h)-target);if(d<best){best=d;pick=h}})}
+if(!pick){var ps=kids.filter(function(x){return x.tagName==='P'&&!x.className&&!isBox(x.nextElementSibling)});pick=ps[Math.floor(ps.length*0.4)]?ps[Math.floor(ps.length*0.4)].nextElementSibling:null}
+if(pick)pick.parentNode.insertBefore(k,pick);else if(fz)fz.parentNode.insertBefore(k,fz);else b.appendChild(k)}
 function body(){return document.querySelector('.rhr-body')||document.querySelector('.blog-post-body')}
 function go(n){var b=body();if(!b){if(n<40)setTimeout(function(){go(n+1)},150);return}
-if(b.querySelector('.rhpk'))return;
+if(b.querySelector('.rhpk'))return;if(!document.querySelector('.rhr-szene,.rhr-poll,.rhr-merk')&&n<25){setTimeout(function(){go(n+1)},200);return}
 var ids={};[].slice.call(b.querySelectorAll('a[href*="/podcasts/restaurant-hero/episodes/"]')).forEach(function(a){var x=(a.getAttribute('href')||'').match(/episodes\/(\d+)/);if(x)ids[x[1]]=1});
 var keys=Object.keys(ids);if(keys.length!==1)return;var ep=keys[0];
 fetch(LIST,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){
@@ -35,8 +46,7 @@ var tt=document.createElement('p');tt.className='rhpk-t';tt.textContent=t.textCo
 if(p&&p.textContent.trim()){var pp=document.createElement('p');pp.className='rhpk-p';pp.textContent=p.textContent.trim();bd.appendChild(pp)}
 var bt=document.createElement('a');bt.className='rhpk-btn';bt.href=href;bt.textContent='Zum Podcast \u2192';bd.appendChild(bt);
 k.appendChild(ia);k.appendChild(bd);
-var h2=[].slice.call(b.querySelectorAll('h2'));var anchor=h2.filter(function(x){return /^\s*Fazit/i.test(x.textContent)})[0]||h2.filter(function(x){return /Weiterf(ü|ue)hrendes Wissen|Diese Artikel k/i.test(x.textContent)})[0];
-if(anchor)anchor.parentNode.insertBefore(k,anchor);else b.appendChild(k);
+place(b,k);
 }).catch(function(){});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go(0)});else go(0);
