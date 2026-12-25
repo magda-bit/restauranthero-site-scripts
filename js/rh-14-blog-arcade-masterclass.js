@@ -79,8 +79,10 @@ setv(f,'form_submission[custom_26]',JSON.stringify({spiel:d.game,sprache:d.lang,
 var t=f.querySelector('[name="thank_you_url"]');if(t)t.value=location.href;
 f.setAttribute('target','rh-arc-sink');f.setAttribute('data-sent',d.email);f.submit()}catch(e){}}
 window.rhArcLead=window.rhArcLead||lead;
+[4000,9000,15000].forEach(function(t){setTimeout(function(){if(document.querySelector('.rh-mc'))document.querySelectorAll('.rhr-end .rh-mck').forEach(function(x){x.remove()})},t)});
 function masterclass(){
 var end=document.querySelector('.rhr-end');if(!end||end.querySelector('.rh-mck'))return;
+if(document.querySelector('.rh-mc'))return;
 var kb=end.querySelector('.rhr-kb');if(!kb)return;
 if(/masterclass/i.test(kb.textContent))return;
 var mcA=document.querySelector('a.rh-mc-b')||document.querySelector('a[href*="/masterclass"]');
